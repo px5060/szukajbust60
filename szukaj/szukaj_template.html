@@ -440,7 +440,7 @@ onmessage = e => {
 const CFG = __CFG__;            // {app, seedKey, razem, targets:[...], defRules, minCyc, minBust, maxClose, gap, split, test}
 const MASTER_SEED = '__SEED__';
 const POOLS = __POOLS__;        // {x1x:{seedN,test,pool:[[typ,STEP,x,TRIG,off]...]}, ...}
-const APP_VER = '1.19.1';
+const APP_VER = '1.20.0';
 const SEED_N = MASTER_SEED.length / 3;
 const AL = CFG.alph, TPOS = { x1x: 1, xx1: 2, '1xx': 0 };
 const LSK = { my: CFG.app + '_szbust_v1_moje_', bands: CFG.app + '_szbust_v1_bands', imp: CFG.app + '_szbust_v1_lastimp', found: CFG.app + '_szbust_v1_found_', rules: CFG.app + '_szbust_v1_rules', tgt: CFG.app + '_szbust_v1_tgt', ks: CFG.app + '_szbust_v1_ks' };
@@ -468,6 +468,7 @@ rebuildCodes();
 // ---- ustawienia ----
 let tgt = lsGet(LSK.tgt, CFG.targets[0]); if (!CFG.targets.includes(tgt)) tgt = CFG.targets[0];
 const defR = () => ({ rules: CFG.defRules, minCyc: CFG.minCyc, minBust: CFG.minBust, maxClose: CFG.maxClose, gap: CFG.gap, split: CFG.split });
+if (lsGet(LSK.rules + '_1357', '') !== '1') { lsSet(LSK.rules, ''); lsSet(LSK.rules + '_1357', '1'); }   // 12.2026: nowa pula z limitami 1/3/5/7 — raz wracamy do domyślnych kryteriów (własne ustawienia od nowa)
 let R = (() => { try { const r = JSON.parse(lsGet(LSK.rules, '')); if (r && r.rules) {
   if (!r.rules.some(x => x[0] === null)) r.rules.push(CFG.defRules.find(x => x[0] === null) || [null, 11]);
   if (r.minCyc === 150 && lsGet(LSK.rules + '_m100', '') !== '1') { r.minCyc = 100; lsSet(LSK.rules + '_m100', '1'); lsSet(LSK.rules, JSON.stringify(r)); }   // 1.5: przedział 100–200 jak w SZUKAJ (dawne domyślne 150)

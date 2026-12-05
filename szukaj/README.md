@@ -8,7 +8,7 @@ Appka = `../index.html` (repo osobne od RAZEM i SZUKAJ, własny adres). Szablon 
 - **Powtórka** = BUST, po którym następny cykl też skończył się BUST-em (odstęp 1 cykl; `GAP = 2` w search.py,
   `gap` w konfiguracji strony — przygotowane na późniejsze rozszerzenie o kolejne cykle).
 - **Nauka / sprawdzenie**: cykle zakończone na pierwszych 65% kodów / na ostatnich 35% (`SPLIT = 0.65`).
-- **Kryteria** (domyślne): progi cykle/BUST jak w SZUKAJ, min. 100 cykli (przedziały 100–200 · 201–300 · 301–400 · 401+, w każdym „od X” i „max Y” BUST), min. 3 BUST-y, max 0 powtórek.
+- **Kryteria** (domyślne): progi cykle/BUST jak w SZUKAJ, min. 100 cykli (przedziały 100–200 · 201–300 · 301–400 · 401+, w każdym „od X” i „max Y” BUST), min. 1 BUST (od 12.2026), max 0 powtórek.
 - **GRA**: modele w kryteriach tuż po BUST-cie (ostatni zakończony cykl = BUST).
 
 ## Pula z chmury
@@ -25,3 +25,5 @@ i uczciwy test: modele wybrane tylko na nauce, wynik na sprawdzeniu (pole `test`
 `--dolacz` dokłada modele z innym ziarnem: `python3 search.py t60 x1x 6000000 21 --dolacz`.
 
 **Odświeżanie co 100 nowych kodów (stałe numery P):** `dopisane.txt` = kody z telefonu po bazie (`all50/analiza/narzedzia/pule.py --przygotuj`), potem `python3 search.py t60 x1x 6000000 7 --stale` i `build_szukaj.py t60`. `--stale`: stara pula zostaje na początku w tej samej kolejności, nowe modele na końcu — P… w MOJE i w analizie się nie zmieniają. `build_szukaj.py` dopuszcza pulę liczoną do końca `dopisane.txt`; baza `seed_*.txt` zostaje = MASTER_SEED RAZEM (kody z telefonu są zapisane względem niej). Potem `przytnij.py` (all50): modele poza domyślnymi kryteriami wypadają, numery zostają (lista `nr` w puli; search.py ją przenosi i zapisuje `przed`), modele z MOJE — tylko po pytaniu. W puli jest `zmiana` (dodano / usunięto względem puli sprzed odświeżenia): appka raz na urządzeniu pokazuje pasek „📦 Nowa pula modeli … dodano …, usunięto …” (stuknięcie zamyka), a w ustawieniach „ostatnia zmiana puli”.
+
+**Odświeżenie 12.2026 (limity 1/3/5/7, min 1 LOST, 0 powtórek):** `python3 pelne.py . t50 x1x kand.json` (wszystkie kombinacje) → `python3 pula.py . t50 x1x kand.json` (stare numery P zostają, nowe na końcu) → `przytnij.py --zapisz` → `build_szukaj.py`.

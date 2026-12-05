@@ -17,14 +17,14 @@ def seed_codes():
     return [s[i:i + 3] for i in range(0, len(s) - len(s) % 3, 3)]
 
 
-RULES = [(200, 5), (300, 9), (400, 11), (None, 11)]   # None = ponad ostatni próg (bez górnej granicy)
+RULES = [(200, 1), (300, 3), (400, 5), (None, 7)]   # None = ponad ostatni próg (bez górnej granicy)
 MIN_CYC = 100       # domyślne min. cykli w appce (przedziały 100–200 · 201–300 · 301–400 · 401+, jak w SZUKAJ)
-MIN_BUST = 3        # domyślne min. BUST-ów (1–2 BUST-y mało mówią o powtórkach)
+MIN_BUST = 1        # domyślne min. BUST-ów (od 12.2026 przy limitach 1/3/5/7: do 200 cykli dokładnie 1 LOST)
 GAP = 2             # powtórka = następny BUST po mniej niż GAP cyklach; 2 = BUST zaraz po BUST-cie (cykl po cyklu)
 MAX_CLOSE = 0       # domyślnie 0 powtórek w historii (BUST nigdy od razu po BUST-cie)
 SPLIT = 0.65        # okres sprawdzenia = ostatnie 35% kodów
 POOL_CYC = 100      # do puli: od 100 cykli
-POOL_BUST = 2       # do puli: od 2 BUST-ów
+POOL_BUST = 1       # do puli: od 1 BUST-a
 POOL_CLOSE = 2      # do puli: max 2 powtórki (appka filtruje wg ustawienia)
 MARGIN = 1          # w puli też modele o 1 BUST ponad limit (mogą wejść z nowymi kodami); appka filtruje ściśle
 TAKE = [(401, 10**9, 1000), (100, 200, 2500), (201, 300, 3000), (301, 400, 1500)]   # pula ~8000 modeli
